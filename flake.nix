@@ -16,6 +16,10 @@
       url = "github:noctalia-dev/noctalia";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    material3-boot = {
+      url = "github:ScriptingCoral/Material3-Boot";
+      flake = false;
+    };
     nixos-apple-silicon.url = "github:nix-community/nixos-apple-silicon";
   };
 

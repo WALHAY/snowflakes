@@ -70,6 +70,22 @@
         "type": "github"
       }
     },
+    "material3-boot": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1791710494,
+        "narHash": "sha256-b+KDwYSVY0tHs7A1oaxyH4JDj0W+kKt/Z6saFeah+Fs=",
+        "owner": "ScriptingCoral",
+        "repo": "Material3-Boot",
+        "rev": "050227ef644961109116ed8318eb95073b95783c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ScriptingCoral",
+        "repo": "Material3-Boot",
+        "type": "github"
+      }
+    },
     "nixos-apple-silicon": {
       "inputs": {
         "flake-compat": "flake-compat",
@@ -146,6 +162,7 @@
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
         "import-tree": "import-tree",
+        "material3-boot": "material3-boot",
         "nixos-apple-silicon": "nixos-apple-silicon",
         "nixpkgs": "nixpkgs_2",
         "noctalia": "noctalia"
