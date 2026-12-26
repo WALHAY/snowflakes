@@ -40,7 +40,7 @@
       boot.loader = {
         systemd-boot.enable = false;
         grub.enable = false;
-        refind = {
+        refindLegacy = {
           enable = true;
           maxGenerations = 10;
 

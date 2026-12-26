@@ -4,7 +4,7 @@
   nixos.macbook.boot.loader = {
     systemd-boot.enable = false;
     grub.enable = false;
-    refind.enable = true;
+    refindLegacy.enable = true;
     efi.canTouchEfiVariables = false;
     timeout = 25;
   };

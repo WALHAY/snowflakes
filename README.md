@@ -85,8 +85,15 @@ tree. Keep hardware scans there. System and home state versions remain
 Home Manager uses the host's package set, including its unfree policy and
 overlays. The old exception for insecure `beekeeper-studio-5.5.7` was removed:
 the pinned package is 5.8.1 and declares no known vulnerabilities. Existing
-Nixpkgs, Home Manager, and Asahi pins are preserved; the refactor only adds
-flake-parts and import-tree inputs.
+flake inputs were refreshed on 2026-12-26, including Nixpkgs, Home Manager,
+Asahi, Noctalia, and flake-parts. Codex now comes from the main Nixpkgs input
+(0.180.0).
+
+Current Nixpkgs removed rEFInd. `modules/refind.nix` adapts the previous
+upstream module to `boot.loader.refindLegacy` and supplies its package from
+the fixed `nixpkgs-refind` input. Both hosts retain their existing rEFInd
+settings. This compatibility input deliberately remains pinned during
+`nix flake update`; migrating bootloaders requires a separate on-device change.
 
 ## Checks and rebuilds
 
