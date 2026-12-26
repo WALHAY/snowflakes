@@ -33,7 +33,8 @@
           "git"
           "gradle"
         ];
-        theme = "robbyrussell";
+        # Starship owns the prompt; keep Oh My Zsh for its plugins only.
+        theme = "";
       };
     };
 

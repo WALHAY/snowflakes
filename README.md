@@ -3,6 +3,31 @@
 NixOS configurations for `workstation` (x86_64, NVIDIA) and `macbook`
 (aarch64, Asahi), with Home Manager for `walhay`.
 
+## Amnezia and maintenance
+
+`modules/utils/amnezia.nix` applies the
+[gateway public-key fix](https://github.com/NixOS/nixpkgs/issues/474746#issuecomment-5535458010)
+to `programs.amnezia-vpn.package` on both hosts. It preserves the package's
+existing `preConfigure` hook, then removes a trailing literal `\n` from each
+AGW key before CMake runs. Internal PEM line separators remain intact. The
+NixOS module uses this same package for the GUI and daemon. This is a local
+source rebuild; it needs a Linux builder for the target architecture.
+
+After rebuilding on the target host, restart the GUI, try your subscription,
+and inspect the service if needed:
+
+```sh
+systemctl status AmneziaVPN.service
+journalctl -u AmneziaVPN.service -b --no-pager -n 100
+```
+
+Both hosts run weekly garbage collection with up to one hour of random delay.
+It removes profile generations older than 30 days and collects unreferenced
+store paths, so those older generations will no longer be available for
+rollback. Weekly store optimisation deduplicates identical files without
+adding that work to every build. Oh My Zsh still loads its plugins, while
+Starship alone supplies the shell prompt.
+
 ## Structure
 
 This follows the [dendritic pattern](https://github.com/mightyiam/dendritic):
